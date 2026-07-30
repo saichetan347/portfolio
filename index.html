@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chittoor Sai Chetan — Python & ML Engineer</title>
+<meta name="description" content="Chittoor Sai Chetan — Python & Machine Learning Engineer. MCA candidate building ML pipelines and full-stack e-commerce systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2312151C'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='52' font-weight='700' fill='%23E8944A' text-anchor='middle'%3ESC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151C;
+    --bg-alt:#1A1F29;
+    --card:#1D2330;
+    --line:#2B3244;
+    --text:#EDEAE3;
+    --muted:#8B93A3;
+    --accent:#E8944A;
+    --accent-dim:#8A5A32;
+    --ok:#6FE3C2;
+    --ok-dim:#3B6E60;
+    --wip:#E8944A;
+    --wip-dim:#7A5533;
+    --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    cursor:default;
+  }
+  h1,h2,h3,p,span,li{cursor:default;}
+  a{color:inherit;text-decoration:none;}
+  a, button{outline:none;-webkit-tap-highlight-color:transparent;}
+  a:focus-visible, button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--accent-dim);border-radius:4px;}
+  ::selection{background:var(--accent-dim);color:var(--text);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- background grid texture ---------- */
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.18;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 75%);
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,21,28,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);}
+  .brand span{color:var(--muted);}
+  .navlinks{display:flex;gap:10px;font-size:13px;}
+  .navlinks a{
+    position:relative;padding:9px 18px;border-radius:999px;
+    color:var(--muted);border:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    transition:color .15s, border-color .15s, background .15s;
+  }
+  .navlinks a:hover{color:var(--text);border-color:var(--accent-dim);background:var(--card);}
+  .navlinks a::after{display:none;}
+  @media(max-width:640px){.navlinks{display:none;}}
+
+  /* ---------- hero ---------- */
+  header.hero{position:relative;z-index:1;padding:52px 0 44px;}
+  .term{
+    max-width:820px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+    transition:transform .25s ease, box-shadow .4s ease;
+    will-change:transform;
+    animation:glowPulse 5s ease-in-out infinite;
+  }
+  @keyframes glowPulse{
+    0%,100%{box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);}
+    50%{box-shadow:0 22px 70px -18px rgba(232,148,74,0.28);}
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    background:#171B24;
+  }
+  .term-dot{width:10px;height:10px;border-radius:50%;}
+  .term-bar span.mono{margin-left:10px;color:var(--muted);font-size:12px;}
+  .term-body{padding:28px 24px 32px;font-family:'JetBrains Mono',monospace;font-size:14px;}
+  .term-line{color:var(--muted);margin-bottom:6px;}
+  .term-line .prompt{color:var(--ok);}
+  .term-out h1{font-size:clamp(28px,5vw,44px);color:var(--text);margin:14px 0 6px;line-height:1.15;}
+  .term-out .role{color:var(--accent);font-size:16px;margin-bottom:18px;display:block;}
+  .term-out p{color:var(--muted);font-family:'Inter',sans-serif;font-size:15px;max-width:60ch;margin-bottom:22px;}
+  .cursor{display:inline-block;width:8px;height:18px;background:var(--accent);vertical-align:middle;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .status-badge{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ok);
+    background:rgba(111,227,194,0.08);border:1px solid var(--ok-dim);
+    padding:6px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);position:relative;}
+  .pulse-dot::after{
+    content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--ok);
+    animation:pulseRing 1.8s ease-out infinite;
+  }
+  @keyframes pulseRing{0%{transform:scale(0.5);opacity:0.9;}100%{transform:scale(2);opacity:0;}}
+
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:12.5px;color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+    transition:border-color .15s, color .15s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--text);}
+
+  /* ---------- section shell ---------- */
+  section{position:relative;z-index:1;padding:48px 0;border-top:1px solid var(--line);}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);
+    text-transform:uppercase;letter-spacing:0.12em;margin-bottom:8px;
+  }
+  .sec-title{font-size:24px;margin-bottom:26px;}
+
+  /* ---------- about ---------- */
+  .about-lead{
+    font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,2.6vw,27px);
+    font-weight:500;line-height:1.5;color:var(--text);
+    border-left:2px solid var(--accent);padding-left:22px;margin-bottom:28px;
+    max-width:76ch;
+  }
+  .about-lead em{color:var(--accent);font-style:normal;}
+  .about-edu{margin:18px 0 22px;font-size:16px;color:var(--muted);}
+  .about-edu div{margin-bottom:6px;}
+  .about-edu .deg{color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;}
+  .about-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .about-strip span{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ok);
+    background:rgba(111,227,194,0.07);border:1px solid var(--ok-dim);
+    padding:5px 12px;border-radius:999px;
+  }
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .skill-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .skill-card:hover{transform:translateY(-3px);border-color:var(--accent-dim);}
+  .skill-card h3{
+    font-size:13.5px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);
+    margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-weight:600;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    background:var(--bg-alt);border:1px solid var(--line);
+    padding:4px 9px;border-radius:5px;color:var(--text);
+    transition:border-color .15s, color .15s;
+  }
+  .tag:hover{border-color:var(--accent);color:var(--accent);}
+  .skill-card .tag{font-size:13px;padding:7px 13px;border-color:#37415A;font-weight:500;}
+  .skill-card .tag:hover{border-color:var(--accent);color:var(--accent);background:rgba(232,148,74,0.08);}
+
+  /* ---------- projects / build log (card grid) ---------- */
+  .log{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
+  .entry{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 22px;
+    opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .3s ease, border-color .2s ease, box-shadow .3s ease;
+  }
+  .entry.show{opacity:1;transform:translateY(0);}
+  .entry:hover{border-color:var(--accent-dim);transform:translateY(-5px);box-shadow:0 18px 34px -18px rgba(0,0,0,0.55);}
+  .entry.shipped:hover{border-color:var(--ok-dim);}
+  .entry::before{
+    content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+    border-radius:var(--radius) var(--radius) 0 0;
+    background:var(--wip);opacity:0.75;
+  }
+  .entry.shipped::before{background:var(--ok);}
+  .entry-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;}
+  .ver{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);}
+  .status{
+    font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;
+    padding:2px 8px;border-radius:4px;
+  }
+  .status.wip{color:var(--wip);background:rgba(232,148,74,0.08);border:1px solid var(--wip-dim);}
+  .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--ok);
+    box-shadow:0 0 0 3px rgba(111,227,194,0.12);
+  }
+  .entry h3{font-size:17px;margin-bottom:8px;}
+  .entry p{color:var(--muted);font-size:14px;margin-bottom:16px;}
+  .highlight-list{list-style:none;margin-bottom:16px;}
+  .highlight-list li{
+    position:relative;padding-left:20px;font-size:13px;color:var(--text);
+    margin-bottom:8px;line-height:1.45;
+  }
+  .highlight-list li::before{
+    content:"▹";position:absolute;left:0;top:0;color:var(--accent);font-family:'JetBrains Mono',monospace;
+  }
+  .highlight-list b{color:var(--accent);font-weight:600;}
+  .entry .tag-row{margin-bottom:16px;flex-grow:1;align-content:flex-start;}
+  .card-link{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);
+    padding-top:12px;border-top:1px solid var(--line);
+    transition:gap .15s;
+  }
+  .card-link:hover{gap:10px;}
+  .stat-row{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;}
+  .stat{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);}
+  .stat b{color:var(--accent);}
+
+  /* ---------- experience ---------- */
+  .xp{margin-bottom:28px;}
+  .xp-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+  .xp-head h3{font-size:17px;}
+  .xp-head .yr{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:13px;}
+  .xp ul{list-style:none;color:var(--muted);font-size:14.5px;}
+  .xp ul li{padding-left:16px;position:relative;margin-bottom:6px;}
+  .xp ul li::before{content:"›";position:absolute;left:0;color:var(--accent);}
+
+  /* ---------- education / certs ---------- */
+  .edu-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:6px;}
+  @media(max-width:720px){.edu-row{grid-template-columns:1fr;}}
+  .edu-item{margin-bottom:18px;}
+  .edu-item h3{font-size:15px;margin-bottom:2px;}
+  .edu-item .yr{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+  .edu-item .cgpa{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .cert-card{
+    display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;transition:transform .2s ease, border-color .2s ease;
+  }
+  .cert-card:hover{transform:translateY(-4px);border-color:var(--accent-dim);}
+  .cert-issuer{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:10px;}
+  .cert-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.35;}
+  .cert-view{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;transition:color .15s, gap .15s;}
+  .cert-card:hover .cert-view{color:var(--accent);gap:10px;}
+
+  /* ---------- footer ---------- */
+  footer{padding:56px 0 60px;text-align:center;}
+  footer .eyebrow{margin-bottom:14px;}
+  footer h2{font-size:24px;margin-bottom:18px;}
+  footer .contact-row{justify-content:center;margin-bottom:26px;}
+  .btn-primary{
+    display:inline-block;background:var(--accent);color:#171208;
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;
+    padding:12px 22px;border-radius:8px;
+  }
+  footer .foot-note{margin-top:30px;color:var(--muted);font-size:12px;font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- generic scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .entry, .reveal{transition:none;opacity:1;transform:none;}
+    .cursor{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">sai_chetan<span>.dev</span></div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar">
+        <div class="term-dot" style="background:#E8944A"></div>
+        <div class="term-dot" style="background:#8B93A3"></div>
+        <div class="term-dot" style="background:#6FE3C2"></div>
+        <span class="mono">~/portfolio — zsh</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">chey@dev</span> ~ % whoami</div>
+        <div class="term-out">
+          <h1>Chittoor Sai Chetan</h1>
+          <span class="role">Python &amp; Machine Learning Engineer — Fresher<span class="cursor"></span></span>
+          <div class="status-badge"><span class="pulse-dot"></span>Open to opportunities</div>
+          <p>MCA candidate (CGPA 9.1) who ships end-to-end: ML pipelines that classify skin lesions and flag fraudulent job posts, and full-stack Flask e-commerce builds taken from empty repo to a live storefront. Comfortable owning a feature from data to deployment.</p>
+          <div class="contact-row">
+            <a class="chip" href="mailto:saichetan347@gmail.com">✉ saichetan347@gmail.com</a>
+            <a class="chip" href="tel:+919133852497">☎ +91 91338 52497</a>
+            <a class="chip" href="https://github.com/saichetan347" target="_blank" rel="noopener">⌥ github.com/saichetan347</a>
+            <a class="chip" href="https://linkedin.com/in/sai-chetan" target="_blank" rel="noopener">in linkedin.com/in/sai-chetan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">// about</div>
+    <div class="about-lead reveal">Turns <em>real data and real storefronts</em> into working software, not tutorial clones.</div>
+    <div class="about-edu reveal">
+      <div><span class="deg">MCA</span> — Mohan Babu University · CGPA 9.1</div>
+      <div><span class="deg">B.Com</span> (Computer Applications) — Emerald's Degree College, Tirupathi · CGPA 9.0</div>
+    </div>
+    <div class="about-strip reveal">
+      <span>6 Projects Shipped</span>
+      <span>ML + Full-Stack Dev</span>
+      <span>Fast Learner</span>
+      <span>Detail-Oriented</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">// stack</div>
+    <h2 class="sec-title">Technical Skills</h2>
+    <div class="skill-groups">
+      <div class="skill-card reveal">
+        <h3>Languages</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Libraries &amp; Frameworks</h3>
+        <div class="tag-row">
+          <span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">NLTK</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="tag-row">
+          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Core Concepts</h3>
+        <div class="tag-row">
+          <span class="tag">Machine Learning</span><span class="tag">NLP</span><span class="tag">Prompt Engineering</span><span class="tag">Text Preprocessing</span><span class="tag">OOP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">// build log</div>
+    <h2 class="sec-title">Projects</h2>
+    <div class="log">
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="ver">in dev</span>
+          <span class="status wip">In Progress</span>
+        </div>
+        <h3>Velocit — Hybrid E-Commerce Platform</h3>
+        <p>Lets admins toggle any product between Shopify-fulfilled dropshipping and a direct payment link — no redeploy needed.</p>
+        <ul class="highlight-list">
+          <li><b>Headless architecture</b> (Next.js + Sanity CMS) decouples storefront from backend, so either side can change independently</li>
+          <li><b>Hybrid checkout logic</b> toggles fulfillment source per-product from the CMS</li>
+          <li><b>Reusable React components</b> keep branding and UX consistent no matter which backend serves the data</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Sanity CMS</span><span class="tag">Shopify API</span><span class="tag">Node.js</span>
+        </div>
+        <a class="card-link" href="https://github.com/saichetan347" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="entry shipped">
+        <div class="entry-head">
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>Fake Job Detection System</h3>
+        <p>Scores how likely a job posting is fraudulent, in real time, right from the browser.</p>
+        <ul class="highlight-list">
+          <li><b>TF-IDF vectorization</b> turns raw posting text into features a model can actually learn from</li>
+          <li>Benchmarked <b>Logistic Regression</b> against <b>Random Forest</b> to pick the stronger classifier</li>
+          <li>Wrapped in a <b>Flask</b> interface so any posting can be checked instantly, not just a batch script</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NLTK</span><span class="tag">TF-IDF</span><span class="tag">Scikit-learn</span><span class="tag">Flask</span>
+        </div>
+        <div class="stat-row" style="margin-bottom:0;padding-top:2px;">
+          <span class="stat"><b>93%</b> classification accuracy</span>
+        </div>
+        <a class="card-link" href="https://github.com/saichetan347" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="entry shipped">
+        <div class="entry-head">
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>Skin Cancer Classifier</h3>
+        <p>Gives a second opinion on skin lesion photos, flagging likely-malignant cases from real clinical data.</p>
+        <ul class="highlight-list">
+          <li>Ensembled <b>EfficientNet</b> and <b>ResNet50</b> on the HAM10000 clinical dataset for stronger, more reliable predictions</li>
+          <li>Diagnosed and fixed real accuracy killers — <b>thresholds, input sizing, normalization, ensemble weighting</b></li>
+          <li>Shipped through both a <b>Flask API</b> and a <b>Streamlit UI</b>, for programmatic and hands-on use</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">NumPy</span><span class="tag">Flask</span><span class="tag">Streamlit</span>
+        </div>
+        <a class="card-link" href="https://github.com/saichetan347" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="entry shipped">
+        <div class="entry-head">
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>Library Management System</h3>
+        <p>Replaces manual lending logs with a searchable, structured system for tracking who has what.</p>
+        <ul class="highlight-list">
+          <li>Built the lending logic around <b>OOP principles</b> so records and rules stay cleanly separated</li>
+          <li><b>Modular structure</b> for book records, lending tracking, and due-date calculations</li>
+          <li>Replaced a manual process with a clean, <b>searchable digital interface</b></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">OOP</span><span class="tag">PostgreSQL</span><span class="tag">Git</span>
+        </div>
+        <a class="card-link" href="https://github.com/saichetan347" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="ver">in dev</span>
+          <span class="status wip">In Progress</span>
+        </div>
+        <h3>ARVETHI — Clothing E-Commerce</h3>
+        <p>Full-stack clothing storefront with real auth, sessions, and account management — built off a 19-step roadmap.</p>
+        <ul class="highlight-list">
+          <li><b>Flask + MySQL</b> backend with <b>hashed-password auth</b> and real session management, not a demo login</li>
+          <li>Home page and <b>account/profile flow</b> (edit details, change password) already live</li>
+          <li><b>Category navigation</b> routes to real pages, laying groundwork for product listing next</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">HTML/CSS/JS</span><span class="tag">Git</span>
+        </div>
+        <div class="stat-row" style="margin-bottom:0;padding-top:2px;">
+          <span class="stat"><b>8 / 19</b> roadmap steps shipped</span>
+        </div>
+        <a class="card-link" href="https://github.com/saichetan347" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">// experience</div>
+    <h2 class="sec-title">Experience</h2>
+
+    <div class="xp reveal">
+      <div class="xp-head">
+        <h3>Web Development Training — Apex Planet</h3>
+        <span class="yr mono">2025</span>
+      </div>
+      <ul>
+        <li>Built responsive layout interfaces using HTML, CSS, and modern JavaScript practices.</li>
+        <li>Developed wireframes and application mockups to improve user flow and UI design.</li>
+        <li>Studied deployment architectures, software modularity, and web application structures.</li>
+      </ul>
+    </div>
+
+    <div class="xp reveal">
+      <div class="xp-head">
+        <h3>Intern — HalfPe.com</h3>
+        <span class="yr mono">2024</span>
+      </div>
+      <ul>
+        <li>Worked with the team on functional testing and bug fixes during app updates.</li>
+        <li>Maintained clean file changes and merges using Git version control.</li>
+        <li>Troubleshot application errors under senior guidance to learn practical software workflows.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">// education</div>
+    <h2 class="sec-title" style="font-size:18px;">Education</h2>
+    <div class="edu-row">
+      <div class="edu-item reveal">
+        <h3>Master of Computer Applications (MCA)</h3>
+        <div class="yr">Mohan Babu University · 2024–2026</div>
+        <div class="cgpa">CGPA 9.1</div>
+      </div>
+      <div class="edu-item reveal">
+        <h3>B.Com (Computer Applications)</h3>
+        <div class="yr">Emerald's Degree College, Tirupathi · 2021–2024</div>
+        <div class="cgpa">CGPA 9.0</div>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:36px;">// certifications</div>
+    <h2 class="sec-title" style="font-size:18px;">Certifications</h2>
+    <div class="cert-grid">
+      <a class="cert-card reveal" href="certifications/data%20analytics%20coursera.pdf" target="_blank" rel="noopener">
+        <div class="cert-issuer">Coursera · Univ. of Illinois</div>
+        <div class="cert-title">Applying Data Analytics in Marketing</div>
+        <div class="cert-view">View Certificate ↗</div>
+      </a>
+      <a class="cert-card reveal" href="certifications/Full%20stack%20capston%20project%20Coursera.pdf" target="_blank" rel="noopener">
+        <div class="cert-issuer">Coursera · IBM</div>
+        <div class="cert-title">Full Stack Application Development Capstone</div>
+        <div class="cert-view">View Certificate ↗</div>
+      </a>
+      <a class="cert-card reveal" href="certifications/Node%20js%20Coursera.pdf" target="_blank" rel="noopener">
+        <div class="cert-issuer">Coursera · IBM</div>
+        <div class="cert-title">Back-End Apps with Node.js and Express</div>
+        <div class="cert-view">View Certificate ↗</div>
+      </a>
+      <a class="cert-card reveal" href="certifications/React%20Coursera.pdf" target="_blank" rel="noopener">
+        <div class="cert-issuer">Coursera · IBM</div>
+        <div class="cert-title">Front-End Apps with React</div>
+        <div class="cert-view">View Certificate ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">// contact</div>
+    <h2>Let's build something.</h2>
+    <div class="contact-row">
+      <a class="chip" href="mailto:saichetan347@gmail.com">✉ saichetan347@gmail.com</a>
+      <a class="chip" href="tel:+919133852497">☎ +91 91338 52497</a>
+      <a class="chip" href="https://github.com/saichetan347" target="_blank" rel="noopener">⌥ GitHub</a>
+      <a class="chip" href="https://linkedin.com/in/sai-chetan" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+    <a class="btn-primary" href="SAI_CHETAN_Fresher.pdf" target="_blank" rel="noopener">↓ Download Resume (PDF)</a>
+    <div class="foot-note">© 2026 Chittoor Sai Chetan — built with HTML, CSS &amp; JS</div>
+  </div>
+</footer>
+
+<script>
+  // scroll-reveal for build-log entries + general reveal elements
+  const revealTargets = document.querySelectorAll('.entry, .reveal');
+  const io = new IntersectionObserver((items)=>{
+    items.forEach(it=>{
+      if(it.isIntersecting){ it.target.classList.add('show'); io.unobserve(it.target); }
+    });
+  }, {threshold:0.15});
+  revealTargets.forEach(e=>io.observe(e));
+
+  // typewriter effect for hero role line
+  const roleEl = document.querySelector('.role');
+  if(roleEl){
+    const cursorEl = roleEl.querySelector('.cursor');
+    const fullText = roleEl.textContent.trim();
+    roleEl.innerHTML = '';
+    const textNode = document.createTextNode('');
+    roleEl.appendChild(textNode);
+    if(cursorEl) roleEl.appendChild(cursorEl);
+    let i = 0;
+    const type = () => {
+      if(i <= fullText.length){
+        textNode.textContent = fullText.slice(0, i);
+        i++;
+        setTimeout(type, 28);
+      }
+    };
+    type();
+  }
+  // subtle interactive tilt on the hero name card
+  const termEl = document.querySelector('.term');
+  if(termEl && matchMedia('(hover:hover)').matches){
+    termEl.style.transformStyle = 'preserve-3d';
+    termEl.addEventListener('mousemove', (e)=>{
+      const r = termEl.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      termEl.style.transform = `perspective(900px) rotateY(${px*3}deg) rotateX(${-py*3}deg) translateY(-2px)`;
+    });
+    termEl.addEventListener('mouseleave', ()=>{
+      termEl.style.transform = 'perspective(900px) rotateY(0) rotateX(0) translateY(0)';
+    });
+  }
+</script>
+
+</body>
+</html>
